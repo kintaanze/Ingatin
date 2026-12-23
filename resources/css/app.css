@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../js/**/*.vue';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer base {
+    body {
+        margin: 0;
+        color: #302d45;
+        font-family: var(--font-sans);
+        font-size: 13px;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    a,
+    input,
+    select,
+    textarea {
+        -webkit-tap-highlight-color: transparent;
+    }
+}
+
+@layer components {
+    .panel {
+        @apply rounded-xl border border-[#ebe9f2] bg-white;
+    }
+
+    .button-primary {
+        @apply inline-flex min-h-8 items-center justify-center gap-1.5 rounded-md bg-[#7253d3] px-3.5 py-2 text-[10px] font-semibold text-white transition-colors hover:bg-[#6142c3] focus:outline-none focus:ring-2 focus:ring-[#c8baff] focus:ring-offset-2;
+    }
+
+    .button-secondary {
+        @apply inline-flex min-h-8 items-center justify-center gap-1.5 rounded-md border border-[#e8e5f0] bg-white px-3.5 py-2 text-[10px] font-semibold text-[#514d66] transition-colors hover:bg-[#f8f7fc] focus:outline-none focus:ring-2 focus:ring-[#c8baff];
+    }
+
+    .form-control {
+        @apply min-h-9 w-full rounded-md border border-[#e8e5f0] bg-white px-3 py-2 text-xs text-[#302d45] outline-none focus:border-[#9b84e8] focus:ring-2 focus:ring-[#eee8ff];
+    }
+}
